@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Nor Auni binti Azhar's Mobile Application Programming e-Portfolio: RumahKopi, labs, projects and reflections.">
+    <title>A212611_NorAuniBintiAzhar_DrNorizal_Project2</title>
+    <style>
+    /* Theme: Amethyst & Sunset Coral. Edit the CSS variables in :root to customize. */
+    :root {
+      --bg: #f8f5ff;
+      --paper: #fff;
+      --ink: #26213c;
+      --muted: #615b77;
+      --teal: #6339ad;
+      --teal2: #8155d0;
+      --gold: #ef8a73;
+      --line: #e5dcf5;
+      --soft: #f0eaff;
+      --shadow: 0 14px 45px rgba(60,34,108,.12);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      font: 16px/1.7 'Segoe UI',system-ui,sans-serif;
+      color: var(--ink);
+    }
+    a {
+      color: inherit;
+    }
+    a:focus-visible,button:focus-visible {
+      outline: 3px solid #ef8a73;
+      outline-offset: 3px;
+    }
+    .container {
+      width: min(1120px,calc(100% - 36px));
+      margin: auto;
+    }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+    }
+    .brand {
+      font-weight: 850;
+      text-decoration: none;
+      letter-spacing: -.04em;
+      font-size: 1.25rem;
+      color: var(--teal);
+    }
+    .brand span {
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      gap: 5px;
+      overflow: auto;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      display: block;
+      padding: 8px 12px;
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 650;
+      white-space: nowrap;
+      border-radius: 9px;
+    }
+    .nav-links a:hover {
+      background: var(--soft);
+      color: var(--teal);
+    }
+    .hero {
+      background: linear-gradient(125deg,#20183f 0%,#56318e 58%,#9752ac 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      padding: 88px 0 80px;
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: -190px;
+      width: 530px;
+      height: 530px;
+      border: 85px solid rgba(255,255,255,.06);
+      border-radius: 50%;
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      bottom: -210px;
+      right: 20%;
+      width: 360px;
+      height: 360px;
+      background: rgba(239,138,115,.17);
+      border-radius: 50%;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr .75fr;
+      gap: 55px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      color: #f9d68b;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .78rem;
+      font-weight: 800;
+      margin: 0 0 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem,5vw,4.6rem);
+      line-height: 1.08;
+      letter-spacing: -.05em;
+      margin: 0 0 24px;
+    }
+    .hero .lead {
+      max-width: 660px;
+      color: #e2f3f0;
+      font-size: 1.09rem;
+      margin: 0 0 26px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-weight: 750;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform .2s,background .2s;
+    }
+    .button:hover {
+      transform: translateY(-2px);
+    }
+    .button.gold {
+      background: var(--gold);
+      color: #183b3a;
+    }
+    .button.outline {
+      border-color: #a5d6ce;
+      color: white;
+    }
+    .button.dark {
+      background: var(--teal);
+      color: white;
+    }
+    .button.ghost {
+      background: var(--soft);
+      color: var(--teal);
+    }
+    .profile {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.26);
+      border-radius: 23px;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.12);
+    }
+    .avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      background: #e9c779;
+      color: #144e4b;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.7rem;
+      margin-bottom: 20px;
+    }
+    .profile h2 {
+      font-size: 1.35rem;
+      margin: 0 0 15px;
+      color: white;
+    }
+    .profile dl {
+      margin: 0;
+    }
+    .profile dt {
+      font-size: .77rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #c4e7e0;
+      margin-top: 14px;
+    }
+    .profile dd {
+      margin: 2px 0 0;
+      font-weight: 650;
+    }
+    .section {
+      padding: 78px 0;
+    }
+    .section.alt {
+      background: #eef6f3;
+    }
+    .section-head {
+      margin-bottom: 28px;
+    }
+    .kicker {
+      font-size: .78rem;
+      color: var(--teal);
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      margin: 0 0 8px;
+    }
+    .section h2 {
+      font-size: clamp(1.8rem,3.5vw,2.65rem);
+      line-height: 1.15;
+      letter-spacing: -.04em;
+      margin: 0 0 12px;
+    }
+    .section-head>p {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-content {
+      padding: 23px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.24rem;
+      letter-spacing: -.02em;
+    }
+    .card p {
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 100px;
+      background: var(--soft);
+      color: var(--teal);
+      font-size: .76rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .video {
+      aspect-ratio: 16/9;
+      background: linear-gradient(140deg,#113e45,#167b75);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 22px;
+      color: white;
+    }
+    .video .play {
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .video small {
+      display: block;
+      opacity: .8;
+      margin-top: 5px;
+    }
+    .video-link {
+      display: block;
+      text-decoration: none;
+    }
+    .video-link:hover .video {
+      background: linear-gradient(140deg,#0b5557,#11978a);
+    }
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 20px;
+    }
+    .small-link {
+      border: 1px solid #b9d8d2;
+      color: var(--teal);
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: .85rem;
+      font-weight: 750;
+    }
+    .small-link:hover {
+      background: var(--soft);
+    }
+    .reflection {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+    .reflection strong {
+      color: var(--teal);
+      font-size: .85rem;
+    }
+    .reflection p {
+      font-size: .92rem;
+      margin-top: 5px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .feature-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 15px 0 0;
+    }
+    .feature-list span {
+      background: #f0f6f4;
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 5px 11px;
+      font-size: .8rem;
+      font-weight: 650;
+    }
+    .note {
+      border-left: 4px solid var(--gold);
+      background: #fff9eb;
+      padding: 15px 18px;
+      border-radius: 0 10px 10px 0;
+      color: #5e522e;
+    }
+    .story {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 14px;
+    }
+    .step {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .step b {
+      color: var(--teal);
+      font-size: 1.4rem;
+    }
+    .step h3 {
+      margin: 8px 0;
+    }
+    .step p {
+      color: var(--muted);
+      font-size: .91rem;
+      margin: 0;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .chips li {
+      background: white;
+      border: 1px solid #bddbd5;
+      border-radius: 100px;
+      padding: 8px 15px;
+      font-weight: 700;
+      color: #135b56;
+    }
+    .resources {
+      columns: 2;
+      column-gap: 32px;
+      padding-left: 22px;
+    }
+    .resources li {
+      break-inside: avoid;
+      margin-bottom: 12px;
+    }
+    .resources a {
+      color: var(--teal);
+      text-underline-offset: 3px;
+    }
+    .todo {
+      background: #fff;
+      border: 1px dashed #9abbb5;
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 22px;
+    }
+    .todo h3 {
+      margin: 0 0 10px;
+    }
+    .todo ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+    .footer {
+      background: #10353b;
+      color: #d4e7e4;
+      padding: 30px 0;
+      text-align: center;
+    }
+    .footer strong {
+      color: white;
+    }
+    .muted {
+      color: var(--muted);
+    }
+    @media(max-width:900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .profile {
+        max-width: 480px;
+      }
+      .grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+      .story {
+        grid-template-columns: repeat(2,1fr);
+      }
+    }
+    @media(max-width:650px) {
+      .nav-inner {
+        display: block;
+        padding: 12px 0;
+      }
+      .nav-links {
+        padding-top: 8px;
+      }
+      .nav-links a {
+        padding: 7px 10px;
+      }
+      .hero {
+        padding: 60px 0;
+      }
+      .grid,.two-col,.story {
+        grid-template-columns: 1fr;
+      }
+      .section {
+        padding: 56px 0;
+      }
+      .resources {
+        columns: 1;
+      }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .button {
+        transition: none;
+      }
+    }
+      /* Video layout */
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .video {
+        position: relative;
+        padding: 0;
+        background: #101e38;
+      }
+      .video iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      @media (max-width: 700px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="#home">NA<span>.</span> Portfolio</a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#labs">Labs</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#resources">Resources</a></li>
+        </ul>
+      </div>
+    </nav>
+    <header class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Mobile Application Programming · e-Portfolio 2026</p>
+          <h1>Hi, I'm Nor Auni binti Azhar.</h1>
+          <p class="lead">I am a Computer Science student majoring in Software Technology. This portfolio documents my journey in Android development, from designing my first Jetpack Compose interface to building RumahKopi, a multi-screen mobile application with local storage, cloud data, an API and location services.</p>
+          <div class="hero-actions"><a class="button gold" href="#projects">Explore my projects ↗</a><a class="button outline" href="#labs">View lab journey</a></div>
+        </div>
+        <aside class="profile">
+          <div aria-hidden="true" class="avatar">NA</div>
+          <h2>Student profile</h2>
+          <dl>
+            <dt>Full name</dt>
+            <dd>Nor Auni binti Azhar</dd>
+            <dt>Matric number</dt>
+            <dd>A212611</dd>
+            <dt>Programme</dt>
+            <dd>Computer Science, Major in Software Technology</dd>
+            <dt>Instructor</dt>
+            <dd>Dr. Norizal</dd>
+            <dt>SDG focus</dt>
+            <dd>SDG 9 · Industry, Innovation and Infrastructure</dd>
+          </dl>
+        </aside>
+      </div>
+    </header>
+    <main>
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">Purpose &amp; direction</p>
+            <h2>Learning to build useful digital solutions</h2>
+            <p>My goal is to strengthen my ability to design, develop, test and explain Android applications. I chose SDG 9 because accessible digital tools can help smaller businesses modernise everyday operations.</p>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-content">
+                <span class="tag">The challenge</span>
+                <h3>Small coffee shops and digital adoption</h3>
+                <p>Small coffee shops may rely on manual ordering, payment calculations and menu updates. These processes can slow service and increase the risk of mistakes, while limited digital resources make it harder to compete with larger businesses.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-content">
+                <span class="tag">My solution</span>
+                <h3>RumahKopi</h3>
+                <p>RumahKopi provides a digital coffee menu, cart, rewards, account information and customer reviews. In Project 2, I expanded it with Room persistence, Firestore menu management, live currency conversion and device location services.</p>
+                <div class="feature-list"><span>Digital ordering</span><span>Local persistence</span><span>Cloud menu</span><span>Live API</span><span>Location</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section alt" id="labs">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">Five practical milestones</p>
+            <h2>Lab submissions</h2>
+            <p>Each lab introduced a new concept that became part of the final application. </p>
+          </div>
+          <div class="grid">
+            <article class="card">
+              <div class="video">
+                <iframe
+                  src="https://www.youtube.com/embed/Oa7aAFUR-lE?si=UsCPLdMd-_SboH8l"
+                  title="Lab 1 video"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <div class="card-content">
+                <span class="tag">Lab 1</span>
+                <h3>Building the interface</h3>
+                <p>I designed a static interface using Jetpack Compose and learned how to arrange text, images and layout components.</p>
+                <div class="reflection">
+                  <strong>Reflection</strong>
+                  <p>This lab introduced me to declarative UI development. I learned how Columns, Rows, spacing and modifiers affect the appearance of a screen, and how small layout changes improve readability.</p>
+                </div>
+            </article>
+            <article class="card">
+              <div class="video">
+                <iframe
+                  src="https://www.youtube.com/embed/x39Oh-VWpSE?si=_GiebCfZubqZ8xLo"
+                  title="Lab 2 video"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <div class="card-content">
+                <span class="tag">Lab 2</span>
+                <h3>Making the UI interactive</h3>
+                <p>I added user input and button actions using Compose state to make the interface respond to changes.</p>
+                <div class="reflection">
+                  <strong>Reflection</strong>
+                  <p>I learned why state is important in a reactive application. Connecting text fields and buttons to <code>mutableStateOf</code> helped me understand how the screen updates when a user interacts with it.</p>
+                </div>
+            </article>
+            <article class="card">
+              <div class="video">
+                <iframe
+                  src="https://www.youtube.com/embed/Jr2URWkITsU?si=k2_Zl6J_7DSOsLKa"
+                  title="Lab 3 video"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <div class="card-content">
+                <span class="tag">Lab 3</span>
+                <h3>Consistent visual design</h3>
+                <p>I applied Material Design 3 components, typography and a coordinated colour scheme.</p>
+                <div class="reflection">
+                  <strong>Reflection</strong>
+                  <p>I realised that a functional application also needs a clear and consistent design. MaterialTheme and reusable components made the interface more organised and easier to improve across screens.</p>
+                </div>
+             </article>
+            <article class="card">
+              <div class="video">
+                <iframe
+                  src="https://www.youtube.com/embed/bzhP4O9lJ2w?si=piWHgVNiA28qgPyy"
+                  title="Lab 4 video"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <div class="card-content">
+                <span class="tag">Lab 4</span>
+                <h3>Connecting screens</h3>
+                <p>I used Navigation Compose, routes and a shared ViewModel to support multi-screen workflows.</p>
+                <div class="reflection">
+                  <strong>Reflection</strong>
+                  <p>Managing navigation was more challenging than creating individual screens. By using a NavHost and shared ViewModel, I understood how information can move between screens without losing the current UI state.</p>
+                </div>
+                </article>
+            <article class="card">
+              <div class="video">
+                <iframe
+                  src="https://www.youtube.com/embed/Ontl-QNMZ0o?si=tMCjv4QWH2OzCXMD"
+                  title="Lab 5 video"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <div class="card-content">
+                <span class="tag">Lab 5</span>
+                <h3>Saving data locally</h3>
+                <p>I introduced Room entities, DAOs, a database singleton, repositories and StateFlow for cart and review persistence.</p>
+                <div class="reflection">
+                  <strong>Reflection</strong>
+                  <p>This lab helped me understand the difference between temporary state and persistent storage. Testing the cart after reopening the app showed why Room is valuable, while Repository and DAO layers made the data flow easier to explain.</p>
+                </div>
+             </article>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">Applying what I learned</p>
+            <h2>Featured projects</h2>
+            <p>Both projects build on the same SDG 9 idea: using digital innovation to improve the experience and efficiency of small coffee shop businesses.</p>
+          </div>
+          <div class="two-col">
+            <article class="card">
+              <div class="video">
+                <iframe
+                  src="https://www.youtube.com/embed/mgX8sBgt6F0?si=2QYH69eSgZtrjn0H"
+                  title="Project 1 VSR video"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <div class="card-content">
+                <span class="tag">Jetpack Compose · SDG 9</span>
+                <h3>RumahKopi: Digital Coffee Shop Application</h3>
+                <p><strong>Problem:</strong> Small coffee shops can face inefficient order handling and service errors when relying on manual processes.</p>
+                <p><strong>Solution:</strong> I developed a multi-screen mobile app for browsing drinks, adding products to a cart, viewing rewards, managing account details and submitting customer reviews.</p>
+                <div class="feature-list"><span>8 screens</span><span>Navigation Compose</span><span>Material 3</span><span>Shared ViewModel</span></div>
+                <div class="reflection">
+                  <strong>Lessons learned</strong>
+                  <p>Project 1 taught me how to connect separate screens into a complete user journey. I improved my understanding of navigation routes, reusable UI components and sharing cart or review information through ViewModel state.</p>
+                </div>
+                <div class="card-footer"><a class="button dark" href="https://github.com/a212611-svg/RumahKopi-Project1" rel="noopener" target="_blank">GitHub repository ↗</a></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="video">
+                <iframe
+                  src="https://www.youtube.com/embed/OiTWSMlfqUo?si=quWE5cxlKj1Utws_"
+                  title="Project 2 VSR video"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <div class="card-content">
+                <span class="tag">Room · Firebase · Retrofit · Location</span>
+                <h3>RumahKopi: Connected and Persistent Mobile App</h3>
+                <p><strong>Problem:</strong> Small businesses need more than a static digital interface. Menu changes, saved customer data and external information should remain accessible and up to date.</p>
+                <p><strong>Solution:</strong> I extended RumahKopi with local Room storage for cart and reviews, a live Firestore coffee menu, a Retrofit currency converter and location coordinates using the Fused Location Provider.</p>
+                <div class="feature-list"><span>Room persistence</span><span>Firestore menu</span><span>REST API</span><span>GPS/location</span><span>Map prototype</span></div>
+                <div class="reflection">
+                  <strong>Lessons learned</strong>
+                  <p>Project 2 showed me how an Android app communicates with different data sources. I learned to separate UI, ViewModel and Repository responsibilities, handle asynchronous API responses and location permissions, and troubleshoot map tile access issues.</p>
+                </div>
+                <div class="card-footer"><a class="button dark" href="https://github.com/a212611-svg/RumahKopi-Project2" rel="noopener" target="_blank">GitHub repository ↗</a></div>
+              </div>
+            </article>
+          </div>
+          <p class="note" style="margin-top:24px"><strong>SDG 9 impact:</strong> RumahKopi is a coursework prototype that demonstrates how digital ordering, online menu management and accessible customer-facing tools could support innovation among small coffee shop businesses. Operational improvements have not yet been measured in a real shop.</p>
+        </div>
+      </section>
+      <section class="section alt" id="journey">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">Personal reflection</p>
+            <h2>From first layout to connected app</h2>
+            <p>My learning journey was a gradual process of turning isolated programming concepts into a working application.</p>
+          </div>
+          <div class="story">
+            <div class="step">
+              <b>01</b>
+              <h3>Design</h3>
+              <p>I started by learning how Compose layouts and Material components shape a clear mobile interface.</p>
+            </div>
+            <div class="step">
+              <b>02</b>
+              <h3>Interaction</h3>
+              <p>I added input, state and navigation, then learned how to keep information consistent across screens.</p>
+            </div>
+            <div class="step">
+              <b>03</b>
+              <h3>Persistence</h3>
+              <p>Room introduced a more reliable way to store cart and review data beyond a single app session.</p>
+            </div>
+            <div class="step">
+              <b>04</b>
+              <h3>Integration</h3>
+              <p>Firebase, Retrofit and location services helped me understand networking, asynchronous data and permissions.</p>
+            </div>
+          </div>
+          <div class="card" style="margin-top:22px">
+            <div class="card-content">
+              <h3>What challenged me most</h3>
+              <p>One of my biggest challenges was understanding how the same information moves through the UI, ViewModel, Repository and database without creating duplicate sources of truth. I also had to learn how to diagnose Gradle configuration problems and external service errors, such as blocked map tiles. These experiences encouraged me to test each feature separately, read error messages carefully and understand the purpose of each code layer instead of only focusing on whether the app runs.</p>
+              <h3>What I want to improve next</h3>
+              <p>I would like to add stronger validation, better error feedback, secure cloud access and more complete persistent user profiles. I also want to improve my ability to explain and modify Android code confidently during live demonstrations.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="skills">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">Technical toolkit</p>
+            <h2>Skills and technologies</h2>
+            <p>Tools and concepts practised across the labs and RumahKopi projects.</p>
+          </div>
+          <ul class="chips">
+            <li>Kotlin</li>
+            <li>Android Studio</li>
+            <li>Jetpack Compose</li>
+            <li>Material Design 3</li>
+            <li>Navigation Compose</li>
+            <li>ViewModel</li>
+            <li>StateFlow / Flow</li>
+            <li>Room Database</li>
+            <li>DAO &amp; Repository</li>
+            <li>KSP</li>
+            <li>Firebase Firestore</li>
+            <li>Retrofit</li>
+            <li>REST APIs / JSON</li>
+            <li>Fused Location Provider</li>
+            <li>Runtime Permissions</li>
+            <li>GitHub</li>
+          </ul>
+        </div>
+      </section>
+      <section class="section alt" id="resources">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker">Documentation &amp; acknowledgements</p>
+            <h2>Resources and references</h2>
+            <p>Official documentation and learning resources used to understand the technologies in my projects.</p>
+          </div>
+          <ul class="resources">
+            <li><a href="https://developer.android.com/develop/ui/compose" rel="noopener" target="_blank">Android Developers: Jetpack Compose</a></li>
+            <li><a href="https://developer.android.com/guide/navigation" rel="noopener" target="_blank">Android Developers: Navigation</a></li>
+            <li><a href="https://developer.android.com/training/data-storage/room" rel="noopener" target="_blank">Android Developers: Room</a></li>
+            <li><a href="https://m3.material.io/" rel="noopener" target="_blank">Material Design 3</a></li>
+            <li><a href="https://firebase.google.com/docs/firestore" rel="noopener" target="_blank">Firebase: Cloud Firestore</a></li>
+            <li><a href="https://square.github.io/retrofit/" rel="noopener" target="_blank">Retrofit documentation</a></li>
+            <li><a href="https://frankfurter.dev/" rel="noopener" target="_blank">Frankfurter exchange-rate API</a></li>
+            <li><a href="https://developers.google.com/android/reference/com/google/android/gms/location/FusedLocationProviderClient" rel="noopener" target="_blank">Google Play Services: Fused Location Provider</a></li>
+            <li><a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap attribution</a></li>
+            <li><a href="https://sdgs.un.org/goals/goal9" rel="noopener" target="_blank">United Nations: SDG 9</a></li>
+          </ul>
+          <div class="card" style="margin-top:24px">
+            <div class="card-content">
+              <h3>AI assistance acknowledgement</h3>
+              <p>I used Microsoft Copilot as a learning assistant to help explain Android concepts, troubleshoot Kotlin and Gradle issues and discuss Room/Firebase/API integration. I reviewed the suggested code and tested the application features in Android Studio.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <strong>Nor Auni binti Azhar · A212611</strong>
+        <p>Faculty of Information Science and Technology</p>
+        <small>© 2026 · Mobile Application Programming e-Portfolio</small>
+      </div>
+    </footer>
+  </body>
+</html>
