@@ -684,6 +684,7 @@
                   <strong>Reflection</strong>
                   <p>This lab helped me understand the difference between temporary state and persistent storage. Testing the cart after reopening the app showed why Room is valuable, while Repository and DAO layers made the data flow easier to explain.</p>
                 </div>
+                </div>
              </article>
           </div>
         </div>
